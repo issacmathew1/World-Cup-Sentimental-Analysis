@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Match Sentiment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="field">
+  <div class="field-lines"></div>
+</div>
+
+<main>
+  <header class="masthead">
+    <span class="eyebrow">Post-match reaction reader</span>
+    <h1>Match Sentiment</h1>
+    <p class="subtitle">Enter two teams. We pull reactions from YouTube and the news, and read the room.</p>
+  </header>
+
+  <form id="matchForm" class="kickoff-row" autocomplete="off">
+    <input type="text" id="teamA" placeholder="Argentina" required />
+    <span class="vs">VS</span>
+    <input type="text" id="teamB" placeholder="Austria" required />
+    <button type="submit" id="analyzeBtn">Kick off</button>
+  </form>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="results" class="results" hidden>
+
+    <div class="verdict-panel">
+      <div class="verdict-score">
+        <span id="verdictScore" class="score-digits">--</span>
+        <span class="score-suffix">verdict</span>
+      </div>
+      <div class="verdict-meta">
+        <h2 id="verdictLabel">—</h2>
+        <p id="verdictCount" class="muted-mono">0 reviews analyzed</p>
+      </div>
+    </div>
+
+    <div class="possession">
+      <div class="possession-bar" id="possessionBar">
+        <div class="seg seg-positive" id="segPositive"></div>
+        <div class="seg seg-neutral" id="segNeutral"></div>
+        <div class="seg seg-negative" id="segNegative"></div>
+      </div>
+      <div class="possession-labels">
+        <span class="label-positive"><strong id="pctPositive">0%</strong> Positive</span>
+        <span class="label-neutral"><strong id="pctNeutral">0%</strong> Neutral</span>
+        <span class="label-negative"><strong id="pctNegative">0%</strong> Negative</span>
+      </div>
+    </div>
+
+    <div class="reviews-header">
+      <h3>Reviews</h3>
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="positive">Positive</button>
+        <button class="chip" data-filter="neutral">Neutral</button>
+        <button class="chip" data-filter="negative">Negative</button>
+      </div>
+    </div>
+
+    <ul id="reviewList" class="review-list"></ul>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

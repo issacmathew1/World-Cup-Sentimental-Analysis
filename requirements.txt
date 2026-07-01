@@ -1,0 +1,6 @@
+flask
+requests
+google-api-python-client
+transformers>=4.41,<5
+torch
+python-dotenv
